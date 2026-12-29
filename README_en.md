@@ -2,6 +2,8 @@
 
 [简体中文](README.md) | **English**
 
+> **Notice**: This repository is a fork of [mukunku/ParquetViewer](https://github.com/mukunku/ParquetViewer). Thanks to the original author mukunku and all contributors. It is maintained mainly for the maintainer's personal use and is not an official release of the original project; UI translations other than Simplified Chinese will not be maintained.
+
 Simple Windows desktop application for viewing & querying Apache Parquet files. 
 
 [![Main UI](https://github.com/ChthollyFan/ParquetViewer/blob/main/wiki_images/main_screenshot5.png)](#)
@@ -23,3 +25,7 @@ Some key features:
 Releases can be found here: https://github.com/ChthollyFan/ParquetViewer/releases
 
 Details on how to use the utility can be found in [the Wiki](https://github.com/ChthollyFan/ParquetViewer/wiki)
+
+# License
+
+This project is distributed under the GNU General Public License v3.0. See [LICENSE](LICENSE) for the license text and [NOTICE](NOTICE) for provenance and modification notes.

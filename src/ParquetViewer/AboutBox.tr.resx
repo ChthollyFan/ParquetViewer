@@ -124,7 +124,7 @@
     <value>Telif Hakkı</value>
   </data>
   <data name="labelCompanyName.Text" xml:space="preserve">
-    <value>Yazar: Mukunku</value>
+    <value>Yazar: Mukunku ｜ Sürdüren: ChthollyFan</value>
   </data>
   <data name="associateFileExtensionCheckBox.Text" xml:space="preserve">
     <value>.parquet dosyaları ile ilişkilendir</value>

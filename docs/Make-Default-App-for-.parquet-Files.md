@@ -2,7 +2,7 @@
 
 将 ParquetViewer 设置为系统中 `.parquet` 扩展名的默认应用后，即可双击任意 Parquet 文件直接打开查看。
 
-![两个 parquet 文件：一个空白图标，一个 ParquetViewer 图标](https://github.com/ChthollyFan/ParquetViewer/assets/4502154/ff226073-0149-47e1-a986-4157ce475973)
+![两个 parquet 文件：一个空白图标，一个 ParquetViewer 图标](https://github.com/ChthollyFan/ParquetViewer/blob/main/wiki_images/make-default-app.png)
 
 有两种方式可以将 ParquetViewer 设为 Parquet 文件的默认应用。
 

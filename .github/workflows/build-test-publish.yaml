@@ -73,13 +73,20 @@ jobs:
           Write-Host "Checking version $versionMatch"
 
       - name: Is there a finalized release already
-        uses: mukunku/release-exists-action@v1.1.0
         id: check-release
-        with: 
-          tag: 'v${{ steps.release-version.outputs.release_version }}'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v${{ steps.release-version.outputs.release_version }}"
+          gh release view $tag --repo "${{ github.repository }}" --json tagName *> $null
+          if ($LASTEXITCODE -eq 0) { $exists = "true" }
+          elseif ($LASTEXITCODE -eq 1) { $exists = "false" }
+          else { throw "gh release view failed with exit code $LASTEXITCODE" }
+          "exists=$exists" >> $env:GITHUB_OUTPUT
 
       - id: should-publish
-        run: | 
+        run: |
           "should_publish=" + ('${{ steps.check-release.outputs.exists }}' -eq 'false').ToString() >> $env:GITHUB_OUTPUT
 
   publish:

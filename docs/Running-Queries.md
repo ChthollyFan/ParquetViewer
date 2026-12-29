@@ -52,4 +52,4 @@ WHERE [field with spaces and punctuation!] <> 'not equals'
 
 ### 更多工具
 
-如果需要能对**整个文件**执行查询的更强大 SQL 解决方案，可以查看姊妹项目：[DuckSQL](https://github.com/mukunku/DuckSQL)。
+如果需要能对**整个文件**执行查询的更强大 SQL 解决方案，可以查看相关项目：[DuckSQL](https://github.com/mukunku/DuckSQL)。

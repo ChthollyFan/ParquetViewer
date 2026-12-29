@@ -1,6 +1,6 @@
 # ParquetViewer 使用文档（中文 Wiki）
 
-欢迎使用 ParquetViewer！本目录为项目的**中文 Wiki 文档**，对应原项目的 [英文 Wiki](https://github.com/mukunku/ParquetViewer/wiki)。
+欢迎使用 ParquetViewer！本目录为项目的**中文 Wiki 文档**；如需英文资料，可参考[原项目的英文 Wiki](https://github.com/mukunku/ParquetViewer/wiki)（内容基于上游版本，可能与本仓库存在差异）。
 
 ## 快速开始
 
@@ -37,4 +37,3 @@
 - [高级指南](Advanced-Guide.md)
 - [用户设置](User-Settings.md)
 - [将 ParquetViewer 设为 .parquet 默认应用](Make-Default-App-for-.parquet-Files.md)
-- [翻译](Translations.md)

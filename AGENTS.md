@@ -1,4 +1,4 @@
-# AGENTS.md
+﻿# AGENTS.md
 
 ParquetViewer：Windows 桌面端 Apache Parquet 文件查看与查询工具（WinForms + .NET 10）。本仓库基于 mukunku/ParquetViewer，由 ChthollyFan 继续维护。
 
@@ -84,8 +84,7 @@ $b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq 0xBF
 
 - 界面文本在 `.resx`：`Xxx.resx`（英文）、`Xxx.zh-CN.resx`（简体中文）、`Xxx.tr.resx`（土耳其语）；新增语言按 `Xxx.<语言>.resx` 放在同目录。
 - "帮助 → 关于"的维护者行是 `AboutBox.resx` / `AboutBox.zh-CN.resx` 里的静态文本 `labelCompanyName.Text`，`AssemblyCompany` 不驱动它。
-- 改既有界面文本时逐语言补齐同名 key，否则该语言回退为英文；新增功能的文案只写简体中文并放进中性 `.resx`，英文/土耳其语不补 key 而回退为简体中文，既有译文保持原样。翻译模板与流程见 `docs/Translations.md`。
-- 翻译模板由 `.github/workflows/generate-translations-template.yaml` 自动维护：它以 `*.tr.resx` 为 source of truth，与英文 `.resx` 合成后 `Export-Csv` 到 `.github/ISSUE_TEMPLATE/translation_template.csv`，并在 PR 上自动提交回原分支（会给 PR 增加一个 bot 提交）。改完 `.resx` 不必手动同步该 csv。
+- 改既有界面文本时逐语言补齐同名 key，否则该语言回退为英文；新增功能的文案只写简体中文并放进中性 `.resx`，英文/土耳其语不补 key 而回退为简体中文，既有译文保持原样。本仓库仅维护简体中文翻译，不再接受其他语言的翻译贡献。
 
 ## 结构
 
@@ -234,6 +233,7 @@ Windows 桌面端 Apache Parquet 文件查看与查询工具（中文版发布�
 ```
 
 - 每条写清"改了什么、为什么改、对用户的影响"；性能数据要带上实测样本条件，不要只给结论。
+- 新增功能、问题修复、性能优化若存在对应 issue，必须在条目末尾关联 `#编号`（如 `(#123)`），无 issue 的内部改动除外。
 - `ci:` / `docs:` / `chore:` 这类内部改动归入「其他变更」，但**不能省略**。
 - 「使用说明」沿用历史 Release 的固定写法（常规版需要 .NET 10 Desktop Runtime、自包含版不需要，加上打开方式与功能概述）。
 - 写完核对界面文案：说明里提到的按钮名、菜单名要与 `*.zh-CN.resx` 里的实际文本一致。
@@ -250,3 +250,17 @@ Windows 桌面端 Apache Parquet 文件查看与查询工具（中文版发布�
 ## 提交
 
 提交信息规范见全局 `~/.dsh/AGENTS.md`。
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues（用 `gh` CLI 操作）。See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+默认五个规范分诊角色：`needs-triage` / `needs-info` / `ready-for-agent` / `ready-for-human` / `wontfix`。See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+单上下文（single-context）：整个仓库共用一份根目录 `GLOSSARY.md`，架构决定放在 `docs/adr/`。See `docs/agents/domain.md`.

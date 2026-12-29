@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README_en.md)
 
-> **前向声明**：本仓库为 [mukunku/ParquetViewer](https://github.com/mukunku/ParquetViewer) 的衍生项目。感谢原项目作者 mukunku 及所有贡献者的开源工作，本仓库在此基础之上继续维护与完善。
+> **前向声明**：本仓库为 [mukunku/ParquetViewer](https://github.com/mukunku/ParquetViewer) 的衍生项目。感谢原项目作者 mukunku 及所有贡献者的开源工作。本仓库主要为了方便个人使用而维护，并非原项目的官方版本；后续除简体中文外，不再维护其他语言的界面翻译。
 
 ParquetViewer 是一款用于在 Windows 桌面上**查看与查询 Apache Parquet 文件**的轻量级图形化工具。
 
@@ -24,7 +24,7 @@ ParquetViewer 是一个实用工具，帮助你在 Windows 桌面环境下快速
 - 支持导出 CSV / JSON / Excel（xls、xlsx）/ Parquet 等格式
 - 支持 `fixed_size_binary[x]` 等二进制类型的正确解析与多种显示格式（Hex / ASCII / Base64 / Guid 等）
 - 支持深色 / 浅色主题切换
-- 支持多语言界面（可在 Help → Language 菜单切换）
+- 支持多语言界面（可在 Help → Language 菜单切换；除简体中文外不再维护其他语言翻译）
 - 启动时自动检查新版本，发现更新可一键跳转到发布页面下载（可勾选“记住我的选择”跳过该版本）
 
 ## 下载
@@ -150,7 +150,6 @@ docs/                               # 中文文档（Wiki 中文版）
 
 - 欢迎提交 Issue 报告问题或功能建议
 - 欢迎提交 Pull Request 贡献代码
-- 若希望新增界面语言翻译，请参考 [docs/Translations.md](docs/Translations.md)（翻译模板位于 `.github/ISSUE_TEMPLATE/translation_template.csv`，由 CI 自动生成）
 
 ## 致谢
 
@@ -158,4 +157,4 @@ docs/                               # 中文文档（Wiki 中文版）
 
 ## 许可
 
-本项目基于原项目继续分发，具体许可条款见仓库根目录的 [LICENSE](LICENSE) 文件。
+本项目基于原项目继续分发，具体许可条款见仓库根目录的 [LICENSE](LICENSE) 文件；来源与修改说明见 [NOTICE](NOTICE)。

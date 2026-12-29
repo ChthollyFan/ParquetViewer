@@ -1,0 +1,35 @@
+ParquetViewer
+=============
+
+This repository is a fork of mukunku/ParquetViewer
+(https://github.com/mukunku/ParquetViewer), originally created by Mukunku and
+contributors. It is distributed under the GNU General Public License v3.0
+(see LICENSE), and is maintained by ChthollyFan primarily for personal use.
+It is not an official release of the original project.
+
+本仓库为 mukunku/ParquetViewer 的衍生项目，原作者为 Mukunku 及所有贡献者，
+按 GNU General Public License v3.0 分发（见 LICENSE）。本仓库由 ChthollyFan
+主要为了方便个人使用而维护，并非原项目的官方版本。
+
+Modifications / 修改说明
+------------------------
+
+Modifications to the original project began on 2026-08-31 and are recorded in
+this repository's git history. Major changes include:
+自 2026-08-31 起对原项目进行修改，完整变更见 git 提交历史，主要包括：
+
+- Simplified Chinese UI and documentation (docs/)
+  新增简体中文界面与中文文档（docs/）
+- UI features: multi-column header sorting, binary display formats, dark/light
+  theme, query box clear button, etc.
+  界面功能：多列表头排序、二进制列显示格式、深色/浅色主题、查询栏清除按钮等
+- Parquet.NET engine improvements (fixed_size_binary support, segmented reading)
+  and an optional DuckDB engine
+  改进 Parquet.NET 引擎（fixed_size_binary 支持、分段读取等）并引入可选 DuckDB 引擎
+- Removed analytics/telemetry; update checks and documentation links point to
+  this repository
+  移除使用数据上报；更新检查与文档链接改为指向本仓库
+- .NET 10 upgrade, CI and release workflow adaptations (upstream SignPath
+  signing removed); UI translations other than Simplified Chinese are no
+  longer maintained
+  适配 .NET 10 及 CI/发布流程（移除上游签名配置）；除简体中文外，其他语言界面翻译不再维护

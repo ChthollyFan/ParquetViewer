@@ -5,6 +5,7 @@ using System.Runtime.Versioning;
 [assembly: AssemblyTitle("ParquetViewer")]
 [assembly: AssemblyDescription("Simple Windows desktop application for viewing Apache Parquet files\r\n" +
     "用于查看与查询 Apache Parquet 文件的 Windows 桌面工具。\r\n" +
+    "非官方衍生版（主要为了方便个人使用而维护）/ Unofficial fork maintained primarily for personal use\r\n" +
     "https://github.com/ChthollyFan/ParquetViewer")]
 [assembly: AssemblyConfiguration("")]
 //本仓库为 mukunku/ParquetViewer 的衍生项目：原作者为 Mukunku，本仓库由 ChthollyFan 继续维护
