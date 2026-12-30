@@ -479,9 +479,6 @@
   <data name="loadAllRowsButton.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
-  <data name="loadAllRowsButton.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 8.25pt</value>
-  </data>
   <data name="loadAllRowsButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>926, 9</value>
   </data>
@@ -507,7 +504,7 @@
     <value>loadAllRowsButton</value>
   </data>
   <data name="&gt;&gt;loadAllRowsButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>ParquetViewer.Controls.ThemedButton, ParquetViewer, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;loadAllRowsButton.Parent" xml:space="preserve">
     <value>mainTableLayoutPanel</value>
@@ -526,9 +523,6 @@
   </data>
   <data name="nextOffsetButton.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
-  </data>
-  <data name="nextOffsetButton.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 8.25pt</value>
   </data>
   <data name="nextOffsetButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>946, 9</value>
@@ -560,9 +554,6 @@
   <data name="previousOffsetButton.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
-  <data name="previousOffsetButton.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 8.25pt</value>
-  </data>
   <data name="previousOffsetButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>1040, 9</value>
   </data>
@@ -585,7 +576,7 @@
     <value>previousOffsetButton</value>
   </data>
   <data name="&gt;&gt;previousOffsetButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>ParquetViewer.Controls.ThemedButton, ParquetViewer, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;previousOffsetButton.Parent" xml:space="preserve">
     <value>mainTableLayoutPanel</value>
@@ -597,7 +588,7 @@
     <value>nextOffsetButton</value>
   </data>
   <data name="&gt;&gt;nextOffsetButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>ParquetViewer.Controls.ThemedButton, ParquetViewer, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;nextOffsetButton.Parent" xml:space="preserve">
     <value>mainTableLayoutPanel</value>

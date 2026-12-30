@@ -46,9 +46,9 @@ namespace ParquetViewer
             searchFilterTextBox = new TextBox();
             clearFilterButton = new Button();
             mainGridView = new ParquetGridView();
-            loadAllRowsButton = new Button();
-            nextOffsetButton = new Button();
-            previousOffsetButton = new Button();
+            loadAllRowsButton = new ThemedButton();
+            nextOffsetButton = new ThemedButton();
+            previousOffsetButton = new ThemedButton();
             openParquetFileDialog = new OpenFileDialog();
             mainMenuStrip = new MenuStrip();
             fileToolStripMenuItem = new ToolStripMenuItem();
@@ -568,9 +568,9 @@ namespace ParquetViewer
         private System.Windows.Forms.ToolStripMenuItem alwaysLoadAllRecordsToolStripMenuItem;
         private System.Windows.Forms.FolderBrowserDialog openFolderDialog;
         private System.Windows.Forms.ToolStripMenuItem openFolderToolStripMenuItem;
-        private System.Windows.Forms.Button loadAllRowsButton;
-        private System.Windows.Forms.Button nextOffsetButton;
-        private System.Windows.Forms.Button previousOffsetButton;
+        private ThemedButton loadAllRowsButton;
+        private ThemedButton nextOffsetButton;
+        private ThemedButton previousOffsetButton;
         private ToolTip loadAllRowsButtonTooltip;
         private ToolStripMenuItem customDateFormatToolStripMenuItem;
         private ToolStripMenuItem darkModeToolStripMenuItem;

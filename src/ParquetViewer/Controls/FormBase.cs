@@ -44,8 +44,13 @@ namespace ParquetViewer.Controls
         [DllImport("dwmapi.dll")]
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 
+        [DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+
         private const int DWMWA_USE_IMMERSIVE_DARK_MODE_BEFORE_20H1 = 19;
         private const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
+
+        private const uint WM_NCACTIVATE = 0x0086;
 
         private void UseDarkModeTitleBar() => UseImmersiveDarkMode(this.Handle, true);
         private void UseLightModeTitleBar() => UseImmersiveDarkMode(this.Handle, false);
@@ -62,7 +67,17 @@ namespace ParquetViewer.Controls
                 }
 
                 int useImmersiveDarkMode = enabled ? 1 : 0;
-                return DwmSetWindowAttribute(handle, (int)attribute, ref useImmersiveDarkMode, sizeof(int)) == 0;
+                bool isSuccess = DwmSetWindowAttribute(handle, (int)attribute, ref useImmersiveDarkMode, sizeof(int)) == 0;
+                if (isSuccess)
+                {
+                    // DWM 修改深色标题栏属性后不会主动重绘非客户区，通过切换一次非客户区激活状态强制标题栏重绘，否则要等最大化/还原才刷新
+                    IntPtr activeState = Form.ActiveForm?.Handle == handle ? (IntPtr)1 : IntPtr.Zero;
+                    IntPtr inactiveState = activeState == IntPtr.Zero ? (IntPtr)1 : IntPtr.Zero;
+                    SendMessage(handle, WM_NCACTIVATE, inactiveState, (IntPtr)(-1));
+                    SendMessage(handle, WM_NCACTIVATE, activeState, (IntPtr)(-1));
+                }
+
+                return isSuccess;
             }
 
             return false;

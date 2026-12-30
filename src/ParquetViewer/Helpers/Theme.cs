@@ -165,7 +165,7 @@ namespace ParquetViewer.Helpers
         #region Border color
         public override Color MenuBorder => Color.Transparent;
         public override Color MenuItemBorder => _borderColor;
-        public override Color ToolStripDropDownBackground => _borderColor;
+        public override Color ToolStripDropDownBackground => this._theme.FormBackgroundColor;
         public override Color ImageMarginGradientBegin => _borderColor;
         public override Color ImageMarginGradientMiddle => _borderColor;
         public override Color ImageMarginGradientEnd => _borderColor;
@@ -183,6 +183,14 @@ namespace ParquetViewer.Helpers
         public override Color ButtonSelectedGradientBegin => this._theme.SelectionBackColor;
         public override Color ButtonSelectedGradientMiddle => this._theme.SelectionBackColor;
         public override Color ButtonSelectedGradientEnd => this._theme.SelectionBackColor;
+        #endregion
+
+        #region Menu and toolstrip background gradient colors
+        public override Color MenuStripGradientBegin => this._theme.FormBackgroundColor;
+        public override Color MenuStripGradientEnd => this._theme.FormBackgroundColor;
+        public override Color ToolStripGradientBegin => this._theme.FormBackgroundColor;
+        public override Color ToolStripGradientMiddle => this._theme.FormBackgroundColor;
+        public override Color ToolStripGradientEnd => this._theme.FormBackgroundColor;
         #endregion
     }
 }

@@ -91,7 +91,8 @@ namespace ParquetViewer
             set
             {
                 SetRegistryValue(DarkModeKey, value.ToString());
-                var theme = GetTheme();
+                // 直接用传入值决定主题，避免写入注册表失败后回读到旧值导致 UI 不切换
+                Theme theme = value ? Theme.DarkModeTheme : Theme.LightModeTheme;
                 foreach (var form in FormBase.OpenForms)
                 {
                     form.SetTheme(theme);
@@ -160,7 +161,10 @@ namespace ParquetViewer
                 using var registryKey = Registry.CurrentUser.CreateSubKey(RegistrySubKey);
                 registryKey.SetValue(key, value);
             }
-            catch { }
+            catch
+            {
+                // 注册表写入失败时静默忽略，与读取失败保持一致；下次启动会使用默认值
+            }
         }
     }
 }
