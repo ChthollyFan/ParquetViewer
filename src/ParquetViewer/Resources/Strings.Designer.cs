@@ -684,6 +684,24 @@ namespace ParquetViewer.Resources {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to 复制链接.
+        /// </summary>
+        internal static string UpdateAvailableDialogCopyLinkButtonText {
+            get {
+                return ResourceManager.GetString("UpdateAvailableDialogCopyLinkButtonText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 已复制链接.
+        /// </summary>
+        internal static string UpdateAvailableDialogLinkCopiedText {
+            get {
+                return ResourceManager.GetString("UpdateAvailableDialogLinkCopiedText", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to 发现新版本 v{0}，当前版本 v{1}。是否前往发布页面下载更新？.
         /// </summary>
         internal static string UpdateAvailableDialogMessageFormat {

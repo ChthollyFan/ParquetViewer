@@ -3,6 +3,7 @@ using ParquetViewer.Engine.Types;
 using ParquetViewer.Helpers;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Globalization;
 
 namespace ParquetViewer.Tests
@@ -313,6 +314,36 @@ namespace ParquetViewer.Tests
             }
 
             Assert.AreEqual(expectedShouldPrompt, UpdatePromptPolicy.ShouldPrompt(parsedCurrentVersion, parsedLatestVersion, skippedVersion));
+        }
+
+        [TestMethod]
+        [DataRow(false, false)] //普通权限：走标准 ShellExecute 交给系统打开默认浏览器
+        [DataRow(true, true)] //提升权限：交给 explorer.exe 转交，避免浏览器继承提升权限
+        public void URL_LAUNCHER_START_INFO_TESTS(bool isProcessElevated, bool expectedOpenViaShell)
+        {
+            Uri url = new Uri("https://github.com/ChthollyFan/ParquetViewer/releases/tag/v4.5.1");
+
+            Assert.AreEqual(expectedOpenViaShell, UrlLauncher.ShouldOpenViaShell(isProcessElevated));
+
+            ProcessStartInfo startInfo = UrlLauncher.CreateStartInfo(url, isProcessElevated);
+            if (expectedOpenViaShell)
+            {
+                Assert.AreEqual(UrlLauncher.ExplorerExecutableName, startInfo.FileName);
+                Assert.AreEqual($"\"{url}\"", startInfo.Arguments);
+                Assert.IsFalse(startInfo.UseShellExecute);
+            }
+            else
+            {
+                Assert.AreEqual(url.ToString(), startInfo.FileName);
+                Assert.AreEqual(string.Empty, startInfo.Arguments);
+                Assert.IsTrue(startInfo.UseShellExecute);
+            }
+        }
+
+        [TestMethod]
+        public void URL_LAUNCHER_REJECTS_NULL_URL()
+        {
+            Assert.ThrowsExactly<ArgumentNullException>(() => UrlLauncher.CreateStartInfo(null!, false));
         }
     }
 }

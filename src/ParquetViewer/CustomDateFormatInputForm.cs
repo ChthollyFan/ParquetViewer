@@ -1,7 +1,6 @@
 ﻿using ParquetViewer.Controls;
 using ParquetViewer.Helpers;
 using System;
-using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
 using System.Net.Http;
@@ -25,7 +24,7 @@ namespace ParquetViewer
 
         public void dateFormatDocsLinkLabel_Clicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            Process.Start(new ProcessStartInfo(Resources.Strings.DotNetDateFormatHelpUrl) { UseShellExecute = true });
+            UrlLauncher.Open(new Uri(Resources.Strings.DotNetDateFormatHelpUrl));
         }
 
         private void cancelButton_Clicked(object sender, EventArgs e)

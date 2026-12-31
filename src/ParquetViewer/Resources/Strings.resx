@@ -432,4 +432,12 @@ You can always toggle this on/off from the Edit menu.</value>
     <value>记住我的选择</value>
     <comment>更新提示窗口中勾选后表示不再提示该版本更新</comment>
   </data>
+  <data name="UpdateAvailableDialogCopyLinkButtonText" xml:space="preserve">
+    <value>复制链接</value>
+    <comment>更新提示窗口中复制发布页面链接的按钮文案</comment>
+  </data>
+  <data name="UpdateAvailableDialogLinkCopiedText" xml:space="preserve">
+    <value>已复制链接</value>
+    <comment>复制链接成功后按钮上显示的反馈文案</comment>
+  </data>
 </root>

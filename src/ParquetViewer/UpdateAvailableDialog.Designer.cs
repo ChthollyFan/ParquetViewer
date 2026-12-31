@@ -34,6 +34,7 @@
         {
             this.messageLabel = new System.Windows.Forms.Label();
             this.updateButton = new System.Windows.Forms.Button();
+            this.copyLinkButton = new System.Windows.Forms.Button();
             this.cancelButton = new System.Windows.Forms.Button();
             this.rememberChoiceCheckBox = new System.Windows.Forms.CheckBox();
             this.SuspendLayout();
@@ -51,16 +52,25 @@
             this.updateButton.Location = new System.Drawing.Point(230, 98);
             this.updateButton.Name = "updateButton";
             this.updateButton.Size = new System.Drawing.Size(82, 30);
-            this.updateButton.TabIndex = 1;
+            this.updateButton.TabIndex = 2;
             this.updateButton.UseVisualStyleBackColor = true;
             this.updateButton.Click += new System.EventHandler(this.updateButton_Click);
+            //
+            // copyLinkButton
+            //
+            this.copyLinkButton.Location = new System.Drawing.Point(140, 98);
+            this.copyLinkButton.Name = "copyLinkButton";
+            this.copyLinkButton.Size = new System.Drawing.Size(82, 30);
+            this.copyLinkButton.TabIndex = 1;
+            this.copyLinkButton.UseVisualStyleBackColor = true;
+            this.copyLinkButton.Click += new System.EventHandler(this.copyLinkButton_Click);
             //
             // cancelButton
             //
             this.cancelButton.Location = new System.Drawing.Point(320, 98);
             this.cancelButton.Name = "cancelButton";
             this.cancelButton.Size = new System.Drawing.Size(82, 30);
-            this.cancelButton.TabIndex = 2;
+            this.cancelButton.TabIndex = 3;
             this.cancelButton.UseVisualStyleBackColor = true;
             this.cancelButton.Click += new System.EventHandler(this.cancelButton_Click);
             //
@@ -69,7 +79,7 @@
             this.rememberChoiceCheckBox.AutoSize = true;
             this.rememberChoiceCheckBox.Location = new System.Drawing.Point(250, 136);
             this.rememberChoiceCheckBox.Name = "rememberChoiceCheckBox";
-            this.rememberChoiceCheckBox.TabIndex = 3;
+            this.rememberChoiceCheckBox.TabIndex = 4;
             this.rememberChoiceCheckBox.UseVisualStyleBackColor = true;
             //
             // UpdateAvailableDialog
@@ -82,6 +92,7 @@
             this.Controls.Add(this.rememberChoiceCheckBox);
             this.Controls.Add(this.cancelButton);
             this.Controls.Add(this.updateButton);
+            this.Controls.Add(this.copyLinkButton);
             this.Controls.Add(this.messageLabel);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
@@ -98,6 +109,7 @@
 
         private System.Windows.Forms.Label messageLabel;
         private System.Windows.Forms.Button updateButton;
+        private System.Windows.Forms.Button copyLinkButton;
         private System.Windows.Forms.Button cancelButton;
         private System.Windows.Forms.CheckBox rememberChoiceCheckBox;
     }

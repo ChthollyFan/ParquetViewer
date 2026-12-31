@@ -283,7 +283,7 @@ namespace ParquetViewer
         private void newVersionLabel_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             if (this.newVersionLabel.Tag is Uri url)
-                Process.Start(new ProcessStartInfo(url.ToString()) { UseShellExecute = true });
+                UrlLauncher.Open(url);
         }
     }
 }

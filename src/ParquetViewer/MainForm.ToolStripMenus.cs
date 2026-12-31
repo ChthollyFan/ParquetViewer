@@ -1,7 +1,6 @@
 ﻿using ParquetViewer.Helpers;
 using System;
 using System.Data;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
@@ -117,7 +116,7 @@ namespace ParquetViewer
 
         private void userGuideToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Process.Start(new ProcessStartInfo(Constants.WikiURL) { UseShellExecute = true });
+            UrlLauncher.Open(new Uri(Constants.WikiURL));
         }
 
         private void DateFormatMenuItem_Click(object sender, EventArgs e)

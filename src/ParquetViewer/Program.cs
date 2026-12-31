@@ -1,6 +1,5 @@
 ﻿using ParquetViewer.Helpers;
 using System;
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Threading.Tasks;
@@ -210,20 +209,23 @@ namespace ParquetViewer
                     return;
                 }
 
+                //没有发布页面地址就无法引导用户更新，也无需弹窗
+                if (latestRelease.Url is not Uri releaseUri)
+                {
+                    return;
+                }
+
                 if (!UpdatePromptPolicy.ShouldPrompt(Env.AssemblyVersion, latestVersion, AppSettings.SkippedUpdateVersion))
                 {
                     return;
                 }
 
-                using var dialog = new UpdateAvailableDialog(latestVersion, Env.AssemblyVersion);
+                using var dialog = new UpdateAvailableDialog(latestVersion, Env.AssemblyVersion, releaseUri);
                 DialogResult dialogResult = dialog.ShowDialog(owner);
                 if (dialogResult == DialogResult.OK)
                 {
                     //不做自动下载：直接打开该版本的 GitHub 发布页面，由用户自行下载
-                    if (latestRelease.Url is Uri releaseUri)
-                    {
-                        Process.Start(new ProcessStartInfo(releaseUri.ToString()) { UseShellExecute = true });
-                    }
+                    UrlLauncher.Open(releaseUri);
                 }
                 else if (dialog.RememberChoice)
                 {

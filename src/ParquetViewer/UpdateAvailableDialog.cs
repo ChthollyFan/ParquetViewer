@@ -8,12 +8,16 @@ namespace ParquetViewer
 {
     /// <summary>
     /// 启动时发现新版本后弹出的提示窗口：「更新」跳转到该版本的 GitHub 发布页面，
-    /// 「取消」只关闭窗口；勾选「记住我的选择」再取消，调用方会记住该版本而不再提示。
+    /// 「复制链接」把发布页面链接复制到剪贴板，「取消」只关闭窗口；
+    /// 勾选「记住我的选择」再取消，调用方会记住该版本而不再提示。
     /// </summary>
     public partial class UpdateAvailableDialog : FormBase
     {
         //「记住我的选择」用小一号字体显示，该字体对象需要随窗口一起释放
         private readonly Font _rememberChoiceFont;
+
+        //「复制链接」按钮复制到剪贴板的发布页面地址
+        private readonly Uri _releaseUri;
 
         /// <summary>
         /// 用户是否勾选了「记住我的选择」
@@ -28,15 +32,18 @@ namespace ParquetViewer
          * @brief 构造「发现新版本」提示窗口
          * @param latestVersion 远端最新正式版本号
          * @param currentVersion 当前程序版本号
+         * @param releaseUri 远端最新版本的发布页面地址，「更新」与「复制链接」都使用它
          */
-        public UpdateAvailableDialog(SemanticVersion latestVersion, SemanticVersion currentVersion)
+        public UpdateAvailableDialog(SemanticVersion latestVersion, SemanticVersion currentVersion, Uri releaseUri)
         {
+            this._releaseUri = releaseUri ?? throw new ArgumentNullException(nameof(releaseUri));
             InitializeComponent();
 
             this.Text = Resources.Strings.UpdateAvailableDialogTitle;
             this.messageLabel.Text = Resources.Strings.UpdateAvailableDialogMessageFormat
                 .Format(latestVersion.ToString(), currentVersion.ToString());
             this.updateButton.Text = Resources.Strings.UpdateAvailableDialogUpdateButtonText;
+            this.copyLinkButton.Text = Resources.Strings.UpdateAvailableDialogCopyLinkButtonText;
             this.cancelButton.Text = Resources.Strings.UpdateAvailableDialogCancelButtonText;
             this.rememberChoiceCheckBox.Text = Resources.Strings.UpdateAvailableDialogRememberChoiceText;
 
@@ -54,6 +61,15 @@ namespace ParquetViewer
             this.Close();
         }
 
+        private void copyLinkButton_Click(object sender, EventArgs e)
+        {
+            //浏览器打不开或用户想稍后再下载时，可以把发布页面链接复制下来手动访问
+            Clipboard.SetText(this._releaseUri.ToString());
+
+            //给出明确的成功反馈，避免用户不确定有没有复制成功
+            this.copyLinkButton.Text = Resources.Strings.UpdateAvailableDialogLinkCopiedText;
+        }
+
         private void cancelButton_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
@@ -66,6 +82,7 @@ namespace ParquetViewer
 
             //FormBase 统一了窗口背景色，按钮沿用系统浅色样式才能保证文案可读
             this.updateButton.ForeColor = Color.Black;
+            this.copyLinkButton.ForeColor = Color.Black;
             this.cancelButton.ForeColor = Color.Black;
         }
     }
